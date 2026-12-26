@@ -1,5 +1,6 @@
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
+const legal = document.getElementById('legal');
 canvas.width = 800;
 canvas.height = 500;
 
@@ -155,6 +156,7 @@ function render() {
         ctx.textAlign = 'right'; ctx.fillText(`🏆 ${highscore}`, 785, 35);
     }
 
+    legal.hidden = state !== 'START';
     if (state === 'START') {
         ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, 800, 500);
         ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
